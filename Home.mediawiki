@@ -10,3 +10,9 @@ The aim of this wiki will be to collect help information on how to play, and pos
 *** [[Installing with Docker]]
 * Users
 ** [[Starting play]]
+** [[Catching Pokémon]]
+** [[Battling]]
+** [[Using items]]
+** [[Evolving]]
+** [[Organising Pokémon]]
+** [[Tips and Tricks]]
