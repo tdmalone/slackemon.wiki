@@ -6,6 +6,7 @@ Once the installation is complete, you have to download the latest `slackemon` r
 
 ```
 git clone https://github.com/tdmalone/slackemon.git
+cd slackemon
 docker build -t slackemon .
 ```
 
