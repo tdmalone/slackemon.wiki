@@ -45,11 +45,11 @@ ngrok http 80
 
 <hr />
 
-=== Development tips & tricks ===
+## Development tips & tricks
 
 For active development it can make sense to mount your working directory as a volume on the Docker container, using the `-v` flag. Any changes you make will be reflected immediately without needing to re-run the container.
 
-In addition, to make it easier to change environment variables on the fly in the `.env` file, we make use of [phpdotenv](https://github.com/vlucas/phpdotenv) - for development use only. You just need to set `APP_ENV` to `development` and pass that through to Docker, and the vars will be loaded at runtime.
+In addition, to make it easier to change environment variables on the fly in the `.env` file, we make use of [phpdotenv](https://github.com/vlucas/phpdotenv) - for development use only. You just need to set `APP_ENV` to `development` and pass that through to Docker, and the vars will be loaded at runtime. Of course don't forget to actually fill in your vars in `.env` 👍 
 
 ```
 export APP_ENV=development
