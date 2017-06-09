@@ -1,3 +1,5 @@
+[![Docker build status](https://img.shields.io/docker/build/tdmalone/slackemon.svg)](https://hub.docker.com/r/tdmalone/slackemon)
+
 In this wiki page you will find the instructions to set up a working `slackemon` server on your local machine.
 
 First, [Docker](https://docs.docker.com/engine/installation/) needs to be installed. `slackemon` was tested with Docker version 17.
