@@ -73,3 +73,13 @@ Make a note of your Postgres container's IP address shown near the bottom of the
 Finally, it's time to start the `slackemon` container!
 
     docker run -p 80:80 -it --rm --env-file ./.env --link postgres:postgres --name slackemon slackemon
+
+## Docker Pull
+
+The latest version of Slackémon is also available by just running:
+
+    docker pull slackemon
+
+You won't have access to the `.env` file this way, though, so you'll need to load every required environment variable into memory.
+
+You can then run the `docker run` commands suggested above.
