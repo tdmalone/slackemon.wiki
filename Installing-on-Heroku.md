@@ -25,3 +25,21 @@ If you've followed all these steps, including the normal Slack setup steps in [t
 * The S3 buckets could probably be created automatically via the AWS API
 
 * We should add optional steps for setting up automatic updates (redeployments) from GitHub every time a new version of Slackémon is released.
+
+<hr />
+
+## Running with `heroku local`
+
+If you have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed, you can also try cloning Slackémon and then within your folder running:
+
+    heroku local
+
+You may need to run this with `sudo`. There may be other dependencies you need to install on your system.
+
+Once it's done, you should be able to access a local server at http://localhost:5000. If you get permission errors relating to `/tmp/heroku.fcgi.5000.sock`, open a new shell and run:
+
+    sudo chmod 0667 /tmp/heroku.fcgi.5000.sock
+
+([source](https://berezovskyi.me/2015/02/deploying-sample-silex-app-to-heroku/))
+
+This is not an officially support method of running Slackémon, yet. But it is included here for completeness.
