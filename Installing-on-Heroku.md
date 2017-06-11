@@ -30,16 +30,18 @@ If you've followed all these steps, including the normal Slack setup steps in [t
 
 ## Running with `heroku local`
 
-If you have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) installed, you can also try cloning Slackémon and then within your folder running:
+If you have the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) or the [Ruby Foreman gem](https://github.com/ddollar/foreman#foreman) installed, you can also try running Slackémon locally:
 
-    heroku local
+    git clone https://github.com/tdmalone/slackemon.git
+    cd slackemon
+    heroku local # OR foreman start
 
-You may need to run this with `sudo`. There may be other dependencies you need to install on your system.
+You may need to run `sudo heroku local` / `sudo foreman start` instead, and there may be other dependencies you need to install on your system - follow the errors if required!
 
-Once it's done, you should be able to access a local server at http://localhost:5000. If you get permission errors relating to `/tmp/heroku.fcgi.5000.sock`, open a new shell and run:
+Once you're done, you should be able to access a local server at http://localhost:5000. If you get permission errors relating to `/tmp/heroku.fcgi.5000.sock`, open a new shell and run:
 
     sudo chmod 0667 /tmp/heroku.fcgi.5000.sock
 
-([source](https://berezovskyi.me/2015/02/deploying-sample-silex-app-to-heroku/))
+<small>(Thanks to [Andrew Berezovskyi](https://berezovskyi.me/2015/02/deploying-sample-silex-app-to-heroku/) for the tip).</small>
 
 This is not an officially support method of running Slackémon, yet. But it is included here for completeness.
