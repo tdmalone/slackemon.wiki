@@ -57,3 +57,19 @@ In addition, to make it easier to change environment variables on the fly in the
 export APP_ENV=development
 docker run -p 80:80 -v ${PWD}:/var/www/html -it --rm -e APP_ENV --name slackemonInstance slackemon
 ```
+
+## Using Postgres as a data store
+
+By default your player and battle data will be stored in the filesystem. As of v0.0.39 you can put it in Postgres instead. We're working on Docker Compose to make this easier, but for now you can hook yourself up as follows:
+
+    docker pull postgres
+    docker run -d -e POSTGRES_PASSWORD=whatever_you_want --name postgres postgres
+    docker inspect postgres
+
+Make a note of your Postgres container's IP address shown near the bottom of the last command's output, then edit the `SLACKEMON_DATABASE_URL` in `.env.` to look something like `postgres://postgres:whatever_you_want@172.17.0.2:5432/slackemon`.
+
+**TODO:** We need to add some help here on creating a database called eg. slackemon
+
+Finally, it's time to start the `slackemon` container!
+
+    docker run -p 80:80 -it --rm --env-file ./.env --link postgres:postgres --name slackemon slackemon
