@@ -76,14 +76,16 @@ A database called 'slackemon' will be automatically created the first time you d
 
 If you want to view and even edit the database fields live, try downloading [pgAdmin 3](https://www.pgadmin.org/download/) (**not** pgAdmin 4 - you could, but it's not as easy to use!). You then just need to publish your postgres ports by including `-p 5432:5432` in your `docker run` command for the postgres container.
 
+**TODO:** Include options for mounting a volume to store Postgres data in, so it can persist after container removal.
+
 ## Start, stop and reset containers quickly
 
 Once you understand what the above commands are doing, you can invoke them automatically using the scripts in the [`/scripts`](https://github.com/tdmalone/slackemon/tree/master/scripts) folder. These scripts make use of every tip described above, although you may need to adjust them if you want different configuration.
 
 From your main working directory:
-* `$ scripts/start` will start a postgres and then a slackemon container (
+* `$ scripts/start` will start a postgres and then a slackemon container
 * `$ scripts/stop` will stop the slackemon container and then the postgres container
-* `$ scripts/reset` will stop and then _reset_ both containers, meaning you will lose any data that wasn't handled through a mounted volume, and then start them again
+* `$ scripts/reset` will stop and then _reset_ both containers, meaning you will lose any data that wasn't handled through a mounted volume
 
 ## Docker Pull
 
