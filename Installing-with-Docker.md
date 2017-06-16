@@ -1,6 +1,6 @@
 [![Docker build status](https://img.shields.io/docker/build/tdmalone/slackemon.svg)](https://hub.docker.com/r/tdmalone/slackemon)
 
-In this wiki page you will find the instructions to set up a working `slackemon` server on your local machine.
+In this wiki page you will find the instructions to set up a working `slackemon` server on your local machine. **Slackémon is not officially supported on Docker in production at this stage.**
 
 First, [Docker](https://docs.docker.com/engine/installation/) needs to be installed. `slackemon` was tested with Docker version 17.
 
@@ -63,16 +63,27 @@ docker run -p 80:80 -v ${PWD}:/var/www/html -it --rm -e APP_ENV --name slackemon
 By default your player and battle data will be stored in the filesystem. As of v0.0.39 you can put it in Postgres instead. We're working on Docker Compose to make this easier, but for now you can hook yourself up as follows:
 
     docker pull postgres
-    docker run -d -e POSTGRES_PASSWORD=whatever_you_want --name postgres postgres
+    docker run -d -e POSTGRES_PASSWORD=password --name postgres postgres
     docker inspect postgres
 
-Make a note of your Postgres container's IP address shown near the bottom of the last command's output, then edit the `SLACKEMON_DATABASE_URL` in `.env` to look something like `postgres://postgres:whatever_you_want@172.17.0.2:5432/slackemon`.
-
-**TODO:** We need to add some help here on creating a database called eg. slackemon
+Make a note of your Postgres container's IP address shown near the bottom of the last command's output, then edit the `SLACKEMON_DATABASE_URL` in `.env` to look something like `postgres://postgres:password@172.17.0.2:5432/slackemon`.
 
 Finally, it's time to start the `slackemon` container!
 
     docker run -p 80:80 -it --rm --env-file ./.env --link postgres:postgres --name slackemon slackemon
+
+A database called 'slackemon' will be automatically created the first time you do this.
+
+If you want to view and even edit the database fields live, try downloading [pgAdmin 3](https://www.pgadmin.org/download/) (**not** pgAdmin 4 - you could, but it's not as easy to use!). You then just need to publish your postgres ports by including `-p 5432:5432` in your `docker run` command for the postgres container.
+
+## Start, stop and reset containers quickly
+
+Once you understand what the above commands are doing, you can invoke them automatically using the scripts in the [`/scripts`](https://github.com/tdmalone/slackemon/tree/master/scripts) folder. These scripts make use of every tip described above, although you may need to adjust them if you want different configuration.
+
+From your main working directory:
+* `$ scripts/start` will start a postgres and then a slackemon container (
+* `$ scripts/stop` will stop the slackemon container and then the postgres container
+* `$ scripts/reset` will stop and then _reset_ both containers, meaning you will lose any data that wasn't handled through a mounted volume, and then start them again
 
 ## Docker Pull
 
