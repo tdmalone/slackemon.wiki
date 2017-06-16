@@ -95,4 +95,4 @@ The latest version of Slackémon is also available by just running:
 
 You won't have access to the `.env` file this way, though, so you'll need to load every required environment variable into memory.
 
-You can then run the `docker run` commands suggested above.
+This method avoids having to build the image yourself. You can then run the `docker run` commands suggested above.
