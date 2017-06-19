@@ -1,6 +1,8 @@
 [![Docker build status](https://img.shields.io/docker/build/tdmalone/slackemon.svg)](https://hub.docker.com/r/tdmalone/slackemon)
 
-In this wiki page you will find the instructions to set up a working `slackemon` server on your local machine. **Slackémon is not officially supported on Docker in production at this stage.**
+***NOTE:** These instructions will soon be replaced as we are moving to a Docker Compose setup. If you're interested in using Compose now, `git checkout` the [`docker-compose`](https://github.com/tdmalone/slackemon/tree/docker-compose) branch and read [this pull request](https://github.com/tdmalone/slackemon/pull/35) for details.*
+
+In this wiki page you will find the instructions to set up a working `slackemon` server on your **local** machine. **Slackémon is not officially supported on Docker for production use at this time.**
 
 First, [Docker](https://docs.docker.com/engine/installation/) needs to be installed. `slackemon` was tested with Docker version 17.
 
