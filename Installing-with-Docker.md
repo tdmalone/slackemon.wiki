@@ -65,17 +65,20 @@ _For security reasons, binding your database ports is not recommended in a produ
 
 ## Running the webserver on another port
 
-If you've already got something else running on port 80, you may want to run Slackémon on an alternative port. Similar to above, you just need to create `docker-compose.override.yml` with the following configuration:
+If you've already got something else running on port 80, you may want to run Slackémon on an alternative port. Unlike above, unfortunately the override file will not let you _remove_ the default ports we've set, so you'll need to edit the real `docker-compose.yml` and change the webserver ports configuration like this:
 
 ```
-version: "2"
-services:
-  webserver:
+...
+webserver:
+...
     ports:
       - "8080:80"
+...
 ```
 
 In this example, Slackémon will then be available at http://localhost:8080. You'll need to run `./scripts/reset` for the above changes to take effect.
+
+_If you're helping to develop Slackémon, please take care not to commit these changes back into git._
 
 ## Modifying the Dockerfile
 
