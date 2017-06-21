@@ -2,7 +2,7 @@
 
 In this wiki page you will find the instructions to set up a working Slackémon server using Docker Compose.
 
-First, [Docker](https://docs.docker.com/engine/installation/) needs to be installed if it isn't already. Slackémon has been tested with Docker version 17.
+First, [Docker](https://docs.docker.com/engine/installation/) (and [Docker Compose](https://docs.docker.com/compose/install/) on Linux) needs to be installed if it isn't already. Slackémon has been tested with Docker version 17.
 
 Once the installation is complete, download the latest Slackémon release from GitHub:
 
