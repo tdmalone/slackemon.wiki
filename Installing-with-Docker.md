@@ -1,8 +1,6 @@
 [![Docker build status](https://img.shields.io/docker/build/tdmalone/slackemon.svg)](https://hub.docker.com/r/tdmalone/slackemon)
 
-***NOTE:** These instructions have recently been updated for our new Docker Compose setup, which is currently available on the [`develop`](https://github.com/tdmalone/slackemon/tree/develop) branch. If you want to use our old separate-container set up currently available on `master`, [see the old instructions here](https://github.com/tdmalone/slackemon/wiki/Installing-with-Docker/6669235ea72862f5baf82c3bea8655363dfea9f6). More information about the move to Docker Compose is available in [this pull request](https://github.com/tdmalone/slackemon/pull/35).*
-
-In this wiki page you will find the instructions to set up a working Slackémon server using Docker.
+In this wiki page you will find the instructions to set up a working Slackémon server using Docker Compose.
 
 First, [Docker](https://docs.docker.com/engine/installation/) needs to be installed if it isn't already. Slackémon has been tested with Docker version 17.
 
@@ -11,7 +9,6 @@ Once the installation is complete, download the latest Slackémon release from G
 ```
 git clone https://github.com/tdmalone/slackemon.git
 cd slackemon
-git checkout develop # This step is temporary until we have merged our Docker Compose configuration into master
 ```
 
 Now you have to define some environment variables, by editing the [.env](https://github.com/tdmalone/slackemon/blob/master/.env.example) file, or by [loading them](https://www.digitalocean.com/community/tutorials/how-to-read-and-set-environmental-and-shell-variables-on-a-linux-vps) in memory (if you load them in memory, be sure to store them so they're still there next time).
@@ -65,3 +62,15 @@ services:
 Your database will then be available on port 5432 on your localhost, with the username, password and database name you have set in your `.env` file. You'll need to run `./scripts/reset` for the above changes to take effect.
 
 _For security reasons, binding your database ports is not recommended in a production environment._
+
+## Modifying the Dockerfile
+
+If you make changes to the Dockerfile included with Slackémon, note that our `docker-compose.yml` automatically pulls the latest official image from Docker Hub, which will mean that by default any changes you make will not be built.
+
+If you wish to rebuild the `slackemon_php` image from your local Dockerfile, you will need to edit `docker-compose.yml` (this can't be done in the override file) and replace
+
+    image: tdmalone/slackemon
+
+with
+
+    build: .
