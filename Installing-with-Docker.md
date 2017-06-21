@@ -78,16 +78,18 @@ webserver:
 
 In this example, Slackémon will then be available at http://localhost:8080. You'll need to run `./scripts/reset` for the above changes to take effect.
 
-_If you're helping to develop Slackémon, please take care not to commit these changes back into git._
+_If you're helping to develop Slackémon, please take care not to commit this change back into git._
 
 ## Modifying the Dockerfile
 
 If you make changes to the Dockerfile included with Slackémon, note that our `docker-compose.yml` automatically pulls the latest official image from Docker Hub, which will mean that by default any changes you make will not be built.
 
-If you wish to rebuild the `slackemon_php` image from your local Dockerfile, you will need to edit `docker-compose.yml` (this can't be done in the override file) and replace
+If you wish to rebuild the `slackemon_php` image from your local Dockerfile, you will need to edit `docker-compose.yml` (this can't be done in the override file) and replace:
 
     image: tdmalone/slackemon
 
-with
+with:
 
     build: .
+
+_If you're helping to develop Slackémon, please take care not to commit this change back into git._
