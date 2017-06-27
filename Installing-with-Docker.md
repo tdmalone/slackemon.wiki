@@ -36,6 +36,12 @@ Now, to allow Slack to access your installation, you can install [ngrok](https:/
 ngrok http 80
 ```
 
+Or to run ngrok in the background (visit http://localhost:4040/status afterwards to see your tunnel URL):
+
+```
+ngrok http 80 > /dev/null &
+```
+
 To take the server down, run `./scripts/stop`. You can start it again at any time with `./scripts/start`.  
 Also available is `./scripts/restart`, and `./scripts/reset` which will do a full cycling of the containers and refresh the database storage (if you're using that storage method).
 
