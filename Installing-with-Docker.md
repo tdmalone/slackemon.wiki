@@ -30,19 +30,14 @@ Wait for the download and the build - this will take some time the first time yo
 
 Then, your server will be up at `localhost` - you can view it at http://localhost and probably also at `http://YOUR.LOCAL.IP.ADDRESS/` (you should get a message saying you're not authorised - that's good, that means it's working! Only calls sent by Slack will be allowed all the way through).
 
-Now, to allow Slack to access your installation, you can install [ngrok](https://ngrok.com/) or [localtunnel.me](https://localtunnel.me) to make it accessible to the Internet (always use an https URL):
+Now, to allow Slack to access your installation, you can install [ngrok](https://ngrok.com/) (or [localtunnel.me](https://localtunnel.me)) to make it accessible to the Internet (always use an https URL):
 
 ```
 ngrok http 80
 ```
 
-Or to run ngrok in the background (visit http://localhost:4040/status afterwards to see your tunnel URL):
+To take the server down, run `./scripts/stop`. You can start it again at any time with `./scripts/start`.
 
-```
-ngrok http 80 > /dev/null &
-```
-
-To take the server down, run `./scripts/stop`. You can start it again at any time with `./scripts/start`.  
 Also available is `./scripts/restart`, and `./scripts/reset` which will do a full cycling of the containers and refresh the database storage (if you're using that storage method).
 
 _These scripts simply run `docker-compose` with various arguments. You can view the files to see exactly what they're doing._
@@ -99,3 +94,30 @@ with:
     build: .
 
 _If you're helping to develop Slackémon, please take care not to commit this change back into git._
+
+## Custom start and stop scripts
+
+If you're using the scripts in the `./scripts` folder to start and stop Slackémon, you may also have other tasks you'd like to perform at the same time. You can do this by creating custom `start.local` and `stop.local` files within the `./scripts` folder.
+
+For example, you may like to automatically start ngrok in the background everytime you start Slackémon...
+
+`./scripts/start.local`
+
+    #!/usr/bin/env bash
+    
+    # Start ngrok in the background with a reserved subdomain.
+    # If you don't have a paid ngrok account, leave off the -subdomain argument and run http://localhost:4040
+    # after you start to find out what your randomly assigned URL is.
+    # Also, you should set the region to the one closest to you (https://ngrok.com/docs#global-locations).
+    ngrok http -subdomain=YOUR_RESERVED_NAME -region=au 80 > /dev/null &
+
+...and then kill ngrok everytime you stop:
+
+`./scripts/stop.local`
+
+    #!/usr/bin/env bash
+    
+    # Kill an ngrok process running in the background.
+    kill `ps aux | grep ngrok | grep -v grep | awk '{print $2}'`
+
+If they exist, these scripts will automatically be invoked whenever you run `./scripts/start` and `./scripts/stop`, respectively.
