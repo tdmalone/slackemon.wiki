@@ -12,7 +12,7 @@ Note that as of v0.0.46, normal battles limit trainer-initiated swaps to five pe
 
 ### ❤️ Friendly Battle
 
-Battle for fun! No XP will be awarded to trainers, nor their Pokémon. HP will be immediately restored after the battle ends (including for fainted Pokémon), and no changes will occur to happiness or any other stats.
+Battle for fun! No XP will be awarded to trainers, nor their Pokémon. HP and PP will be immediately restored after the battle ends (including for fainted Pokémon), and no changes will occur to happiness, EVs, or any other stats.
 
 Basically, it's a training ground, where nothing counts.
 
