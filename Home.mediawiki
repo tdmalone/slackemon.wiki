@@ -7,8 +7,12 @@ The aim of this wiki will be to collect help information on how to play, and pos
 * Administration
 ** [[Setup]]
 *** [[Installing on Heroku]]
-*** [[Installing with Docker]]
-*** [[Upgrading Docker instance]]
+*** [[Installing on Docker]]
+*** [[Installing on Kubernetes]]
+** [[Upgrading]]
+*** [[Upgrading a Heroku instance]]
+*** [[Upgrading a Docker instance]]
+*** [[Upgrading a Kubernetes instance]]
 * Users
 ** [[Starting play]]
 ** [[Catching Pokémon]]
