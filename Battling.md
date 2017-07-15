@@ -48,12 +48,10 @@ Note that type _immunity_ is completely ignored. [See Bulbapedia](https://bulbap
 
 As of v0.0.46, trainer-initiated swaps are limited in battle to prevent never-ending swap wars. But if you're the kind who likes that type of thing, this is the challenge type for you. Just make sure you have the time...
 
+### 😡 Unlimited PP Battle (COMING SOON)
+
+Let the rage flow! Power points (PP) reduce the effectiveness of continually relying on one or two strong moves. But in this challenge type, you can use your best moves as much as you like. This may make battles go faster, or it may give one trainer a huge advantage over another. Choose your team wisely!
+
 ### ❔ Random Team Battle (COMING SOON)
 
 Battling takes both skill and chance. But if you're willing to leave a large portion of the skill to chance, send a random team challenge. As the name suggests, both your and your opponent's team will be selected _completely randomly_ from your existing Pokémon collection. It's anyone's guess who is going to come out on top!
-
-### 😡 No PP Battle (COMING SOON)
-
-Let the rage flow! Move power points (PP) reduce the effectiveness of continually relying on one or two strong moves. But in this challenge type, you can use your best moves as much as you like. This may make battles go faster, or it may give one trainer a huge advantage over another.
-
-Choose your team wisely.
