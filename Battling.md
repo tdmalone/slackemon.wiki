@@ -16,7 +16,7 @@ Basically, it's a training ground, where nothing counts.
 
 Legendaries are allowed in this challenge type.
 
-### 🍼 Level Limited Battle (COMING SOON)
+### 🏆 Level Limited Battle
 
 Be ready to always welcome new players to your team with level-limited battles. It's no fun battling the trainer who has had weeks of advantage over you, so send a level-limited challenge to keep their team's power in check.
 
